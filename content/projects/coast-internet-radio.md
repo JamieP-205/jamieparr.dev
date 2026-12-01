@@ -11,13 +11,13 @@ links:
 image: "/uploads/projects/coast-home.webp"
 imageAlt: "The Coast Internet Radio homepage: a large Listen live button beside a photo of the presenter at the microphone, with the song playing now and its album cover underneath"
 proof:
-  - "Live at coastinternetradio.com, with a request board the presenter uses on air"
+  - "Live at coastinternetradio.com, with a separate request board as a public demo"
   - "Signed webhooks, CSRF tokens and a Content-Security-Policy on the request board"
   - "53 site tests and 38 pytest tests"
 context: "For a radio station in Newry"
 exhibit:
   type: flow
-  caption: "How a song request reaches the presenter"
+  caption: "How the request board handles a song request"
   steps:
     - { label: "Listener", text: "fills in the request form on the station's site" }
     - { label: "Netlify Forms", text: "emails the station and sends a signed webhook" }
@@ -43,11 +43,11 @@ I built the first version in May 2026 using online tutorials, my class notes and
 
 **The problem.** Song requests only arrived by email, so during a live show the presenter had to search his inbox to find them.
 
-**The fix.** A request board. Each request appears in one list, oldest first, and he taps **Played** as he goes. The board checks for new requests every 20 seconds and reloads only when something has changed.
+**The fix.** A request board. Each request appears in one list, oldest first, and can be marked **Played**. It's a public demo now: the station takes requests through its website form, which is no longer connected to the board. The board checks for new requests every 20 seconds and reloads only when something has changed.
 
 ![The Coast Requests board with three requests waiting and a Played button beside each](/uploads/projects/coast-requests-board.webp)
 
-**How it works.**
+**How it works when connected.**
 
 1. A listener fills in the request form on coastinternetradio.com.
 2. Netlify Forms emails it to the station as before, and also sends it to the Flask app as a signed webhook.
@@ -69,6 +69,6 @@ This silent, captioned recording follows a fictional request through the working
 
 **The improvement.** The demo originally added a randomly selected sample. It now lets visitors type their own fictional request and follow it through the board. The form keeps entered details after a validation error and opens the board at the new request. Codex assisted with implementing and checking this update. [Before-and-after notes and checks](https://github.com/JamieP-205/coast-requests/blob/main/docs/listener-walkthrough.md).
 
-**Testing and security.** 38 pytest tests cover the webhook signature, duplicate and unwanted submissions, sign-in, CSRF protection, marking requests played, escaping listeners' text, UK times, keeping each demo visitor's board private and the new listener form. Tests run on GitHub Actions. The form and board were also checked in a browser at desktop and phone widths. The password is stored only as a hash, every form has a CSRF token, and a Content-Security-Policy allows only the app's own files. The station's board is hosted on PythonAnywhere, and Claude Code assisted with the original code.
+**Testing and security.** 38 pytest tests cover the webhook signature, duplicate and unwanted submissions, sign-in, CSRF protection, marking requests played, escaping listeners' text, UK times, keeping each demo visitor's board private and the new listener form. Tests run on GitHub Actions. The form and board were also checked in a browser at desktop and phone widths. The password is stored only as a hash, every form has a CSRF token, and a Content-Security-Policy allows only the app's own files. The station's copy of the board is no longer running. Claude Code assisted with the original code.
 
 **Next steps.** Pause sign-in after several wrong passwords, and add a "can't play this one" option with a reason.
