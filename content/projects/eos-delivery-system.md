@@ -12,7 +12,7 @@ image: "/uploads/projects/eos-app.webp"
 imageAlt: "The EOS Delivery System window with customer details, package options and an itemised invoice"
 context: "Based on college coursework at SRC Newry"
 featured: false
-order: 4
+order: 5
 ---
 A Windows Forms app based on my EOS coursework at SRC Newry. You enter the customer and package details, calculate the price, then save or print the invoice.
 

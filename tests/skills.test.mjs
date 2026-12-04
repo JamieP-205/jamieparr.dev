@@ -69,3 +69,8 @@ test('the readout starts on the last year with both readings, and says so when o
   const noMin = annualChart(parseAnnual('year,tmax_months,tmax,tmin_months,tmin\n1855,12,13.2,12,5.9\n1856,12,12.8,12,\n'), {});
   assert.match(noMin, /chart__year display">1855</);
 });
+
+test('a project with no tech list gets no column', () => {
+  const m = skillMatrix({ groups, projects: [...projects, { slug: 'shop', title: 'Shop app' }], coursework });
+  assert.ok(!m.columns.some((c) => c.key === 'shop'));
+});
