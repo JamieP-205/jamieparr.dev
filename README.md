@@ -51,4 +51,6 @@ npm test
 
 `npm run deploy` publishes to the Cloudflare account and domains configured in `cloudflare.config.ts`. To run your own copy, change those settings, the contact recipient and allowed origins, and configure your own Email Routing destination. Contact delivery requires the Cloudflare bindings; local preview alone does not send email.
 
-Personal photographs, CV content and project media belong to their respective owners. No reuse licence is granted by making this source public.
+## Licence
+
+The code is under the [MIT licence](LICENSE). Personal photographs, CV content, written content and project media are not covered: they belong to their respective owners and no reuse licence is granted.
