@@ -64,6 +64,8 @@
   .pairs { row-gap: 4rem; }
   /* Both stages share one shape, so the two titles line up whatever the screenshots' proportions. */
   .pair .stage { display: grid; place-items: center; aspect-ratio: 7 / 5; margin-bottom: 1.5rem; }
+  /* Centring would shrink the frame to its content, and a lazy image has no size until it loads: it would never load. */
+  .pair .stage__frame { width: 100%; }
   .pair__title { font-size: var(--text-l); margin-bottom: 0.5rem; }
   .pair p + p { margin-top: 0.75rem; }
 
