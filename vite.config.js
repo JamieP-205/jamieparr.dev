@@ -3,7 +3,7 @@ import { defineConfig } from 'vite';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { loadContent, renderBody, renderProjectPage, renderColophon, analyticsTag, speculationTag, projectUrl, absolute, topbar } from './src/render.mjs';
+import { loadContent, renderBody, renderProjectPage, renderColophon, analyticsTag, speculationTag, projectUrl, hasPage, absolute, topbar } from './src/render.mjs';
 
 // Pre-renders every page from /content at build time, so visitors get plain HTML.
 // `live` is true for `cf deploy --mode live` (public) and false for any other build (noindex).
@@ -38,7 +38,7 @@ const content = () => ({
       const m = pathname.match(/^\/(?:projects\/([a-z0-9-]+)|(colophon))\/?$/);
       if (!m) return next();
       const data = loadContent();
-      const p = m[1] && data.projects.find((x) => x.slug === m[1]);
+      const p = m[1] && data.projects.find((x) => x.slug === m[1] && hasPage(x));
       if (m[1] && !p) return next();
       if (!pathname.endsWith('/')) { res.statusCode = 301; res.setHeader('location', `${pathname}/`); return res.end(); }
       const opts = { assets: DEV_ASSETS, noindex: true };
@@ -88,7 +88,7 @@ const pages = () => ({
       `<script type="module" crossorigin src="/${entry.fileName}"></script>`,
     ].filter(Boolean).join('\n  ');
     const opts = { assets, noindex: !live };
-    for (const p of projects) {
+    for (const p of projects.filter(hasPage)) {
       this.emitFile({ type: 'asset', fileName: `projects/${p.slug}/index.html`, source: renderProjectPage(p, data, opts) });
     }
 
@@ -107,7 +107,7 @@ const pages = () => ({
     const robots = live ? `User-agent: *\nAllow: /\nSitemap: ${home}sitemap.xml\n` : 'User-agent: *\nDisallow: /\n';
     this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots });
     if (live) {
-      const urls = [home, ...projects.map((p) => absolute(site, projectUrl(p))), absolute(site, '/colophon/')];
+      const urls = [home, ...projects.filter(hasPage).map((p) => absolute(site, projectUrl(p))), absolute(site, '/colophon/')];
       const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap });
     }

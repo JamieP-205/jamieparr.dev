@@ -74,3 +74,9 @@ test('a project with no tech list gets no column', () => {
   const m = skillMatrix({ groups, projects: [...projects, { slug: 'shop', title: 'Shop app' }], coursework });
   assert.ok(!m.columns.some((c) => c.key === 'shop'));
 });
+
+test('a project marked excludeFromSkills is not evidence for any skill', () => {
+  const m = skillMatrix({ groups, projects: [...projects, { slug: 'old', title: 'Old app', tech: ['Rust'], excludeFromSkills: true }], coursework });
+  assert.ok(!m.columns.some((c) => c.key === 'old'));
+  assert.throws(() => skillMatrix({ groups: [...groups, { name: 'Other', skills: ['Rust'] }], projects: [...projects, { slug: 'old', title: 'Old app', tech: ['Rust'], excludeFromSkills: true }], coursework }), /Rust/);
+});

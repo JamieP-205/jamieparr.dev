@@ -22,7 +22,10 @@ before(() => {
 
 test('every project has a page, alongside the homepage, the colophon and the 404', () => {
   const urls = pages.map((p) => p.url).sort();
-  const projects = fs.readdirSync(path.join(root, 'content/projects')).map((f) => `/projects/${f.replace(/\.md$/, '')}/`);
+  const dir = path.join(root, 'content/projects');
+  const projects = fs.readdirSync(dir)
+    .filter((f) => !matter(fs.readFileSync(path.join(dir, f), 'utf8')).data.linkTo)
+    .map((f) => `/projects/${f.replace(/\.md$/, '')}/`);
   assert.deepEqual(urls, ['/', '/404.html', '/colophon/', ...projects].sort());
 });
 

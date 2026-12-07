@@ -3,8 +3,8 @@
 
 export function skillMatrix({ groups, projects, coursework = [] }) {
   const columns = [
-    // A project with no tech list (Ringpull) has no column: it is not evidence for any skill.
-    ...projects.filter((p) => p.tech?.length).map((p) => ({ key: p.slug, label: p.short ?? p.title, tech: new Set(p.tech) })),
+    // A project with no tech list (Ringpull), or one marked excludeFromSkills, has no column: it is not evidence for any skill.
+    ...projects.filter((p) => p.tech?.length && !p.excludeFromSkills).map((p) => ({ key: p.slug, label: p.short ?? p.title, tech: new Set(p.tech) })),
     ...(coursework.length
       ? [{ key: 'coursework', label: 'Coursework', tech: new Set(coursework.flatMap((m) => m.tech)), modules: coursework }]
       : []),

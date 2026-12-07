@@ -26,8 +26,9 @@ exhibit:
     - { name: "Employee", can: ["Raises tickets and follows their history", "Confirms a fix or reopens with a reason", "Sees only their own tickets"] }
     - { name: "Technician", can: ["Works the queue", "Takes ownership of a ticket", "Records what fixed it"] }
     - { name: "Administrator", can: ["Everything a technician can", "Manages accounts", "Assigns and returns equipment"] }
-featured: true
-order: 2
+featured: false
+order: 6
+excludeFromSkills: true
 ---
 I wrote a brief for a fictional company's IT helpdesk. NexusDesk brings support requests, equipment records and staff accounts into one application. You can try it in your browser or download it, with 26 fictional tickets to explore.
 

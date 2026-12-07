@@ -18,7 +18,9 @@ export const esc = (s = '') =>
 const ext = (href, text, cls = '') =>
   `<a href="${esc(href)}"${cls ? ` class="${cls}"` : ''} target="_blank" rel="noopener">${text}</a>`;
 
-export const projectUrl = (p) => `/projects/${p.slug}/`;
+// A card can point at a section of another project's page (`linkTo`) instead of having a page of its own.
+export const hasPage = (p) => !p.linkTo;
+export const projectUrl = (p) => p.linkTo ?? `/projects/${p.slug}/`;
 export const absolute = (site, p) => site.url.replace(/\/$/, '') + p;
 
 export function loadContent() {
@@ -354,7 +356,8 @@ ${footer(site)}`;
 
 export function renderProjectPage(p, { site, projects }, { assets = '', noindex = false } = {}) {
   const url = absolute(site, projectUrl(p));
-  const next = projects[(projects.findIndex((o) => o.slug === p.slug) + 1) % projects.length];
+  const own = projects.filter(hasPage);
+  const next = own[(own.findIndex((o) => o.slug === p.slug) + 1) % own.length];
   const body = `${topbar(false, site)}
 <main id="main" class="case" tabindex="-1">
   <header class="case__head" id="lead">
