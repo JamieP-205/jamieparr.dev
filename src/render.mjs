@@ -18,9 +18,13 @@ export const esc = (s = '') =>
 const ext = (href, text, cls = '') =>
   `<a href="${esc(href)}"${cls ? ` class="${cls}"` : ''} target="_blank" rel="noopener">${text}</a>`;
 
-// A card can point at a section of another project's page (`linkTo`) instead of having a page of its own.
+// A card can point at a section of another project's page (`linkTo`) instead of having a page of its own,
+// or at the project's code on another site (a full https:// address).
 export const hasPage = (p) => !p.linkTo;
 export const projectUrl = (p) => p.linkTo ?? `/projects/${p.slug}/`;
+const isExternal = (p) => /^https?:\/\//.test(p.linkTo ?? '');
+// Links to a project: external ones open in a new tab like every other outside link.
+const projectLink = (p, text, cls = '') => (isExternal(p) ? ext(projectUrl(p), text, cls) : `<a${cls ? ` class="${cls}"` : ''} href="${projectUrl(p)}">${text}</a>`);
 export const absolute = (site, p) => site.url.replace(/\/$/, '') + p;
 
 export function loadContent() {
@@ -224,7 +228,7 @@ function intro(site) {
 // The screenshot on a plain stage. The stage repeats the title link for the pointer; keyboards use the title.
 const stage = (p) => `<a class="stage" href="${projectUrl(p)}" tabindex="-1" aria-hidden="true"><span class="stage__frame">${shot(p, 'stage__img')}</span></a>`;
 
-const caseLink = (p) => `<a class="link" href="${projectUrl(p)}">Read the case study<span class="sr">: ${esc(p.title)}</span></a>`;
+const caseLink = (p) => projectLink(p, `${isExternal(p) ? 'View the code' : 'Read the case study'}<span class="sr">: ${esc(p.title)}</span>`, 'link');
 
 function leadProject(p) {
   const site = p.links?.find((l) => l.primary);
@@ -249,7 +253,7 @@ const pairProject = (p) => `<article class="pair">
 </article>`;
 
 const rowProject = (p) => `<article class="row">
-  <h3 class="row__title display"><a href="${projectUrl(p)}">${esc(p.title)}</a></h3>
+  <h3 class="row__title display">${projectLink(p, esc(p.title))}</h3>
   <div class="row__text">
     ${p.context ? `<p class="quiet">${esc(p.context)}</p>` : ''}
     <p>${esc(p.summary)}</p>
@@ -277,7 +281,7 @@ function skills(site, projects) {
   const where = (row) => row.cells.flatMap((c, i) => {
     const col = m.columns[i];
     if (!c.used) return [];
-    return col.key === 'coursework' ? c.where.map(esc) : [`<a class="link" href="/projects/${col.key}/">${esc(col.label)}</a>`];
+    return col.key === 'coursework' ? c.where.map(esc) : [projectLink(projects.find((p) => p.slug === col.key), esc(col.label), 'link')];
   }).join(', ');
   return `<section class="skills grid" id="skills" aria-labelledby="skills-title">
   <div class="skills__head">

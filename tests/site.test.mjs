@@ -29,6 +29,19 @@ test('every project has a page, alongside the homepage, the colophon and the 404
   assert.deepEqual(urls, ['/', '/404.html', '/colophon/', ...projects].sort());
 });
 
+test('a card that links to code on another site opens it in a new tab, and other cards keep their case study', () => {
+  const home = pages.find((p) => p.url === '/').html;
+  const dir = path.join(root, 'content/projects');
+  for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.md'))) {
+    const { title, linkTo } = matter(fs.readFileSync(path.join(dir, f), 'utf8')).data;
+    if (/^https?:\/\//.test(linkTo ?? '')) {
+      assert.ok(home.includes(`<a href="${linkTo}" class="link" target="_blank" rel="noopener">View the code<span class="sr">: ${title}</span></a>`), `${f}: no new-tab code link`);
+    } else if (!linkTo) {
+      assert.ok(!home.includes(`View the code<span class="sr">: ${title}</span>`), `${f}: has a page but is linked as code`);
+    }
+  }
+});
+
 test('each page has one h1, a title, a description and a language', () => {
   for (const { url, html } of pages) {
     assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1, `${url} should have exactly one h1`);

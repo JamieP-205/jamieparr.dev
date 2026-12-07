@@ -60,7 +60,7 @@ collections:
               - { name: can, label: "What they can do", widget: list }
           - { name: data, label: "Data file (chart only)", widget: string, required: false, hint: "Used when the type is Chart. The CSV's name without .csv, from content/data, e.g. armagh-annual." }
       - { name: excludeFromSkills, label: "Leave out of the skills table", widget: boolean, required: false, default: false, hint: "On: this project's tools don't count as evidence in the skills table. A skill then needs another project or module behind it." }
-      - { name: linkTo, label: "Card links to", widget: string, required: false, hint: "Leave empty to give the project its own page. Set to a section of another page (e.g. /projects/coast-internet-radio/#coast-requests) to show only a card that links there." }
+      - { name: linkTo, label: "Card links to", widget: string, required: false, hint: "Leave empty to give the project its own page. Set to a section of another page (e.g. /projects/coast-internet-radio/#coast-requests) to show only a card that links there, or to a full https:// address (e.g. a GitHub repo) for a card that links straight to the code." }
       - { name: featured, label: "Show with a screenshot", widget: boolean, default: true, hint: "On: shown with its screenshot at the top of Work (the first one by position is the large lead). Off: listed in the plain rows below." }
       - { name: order, label: "Position (1 = first)", widget: number, value_type: int, hint: "Sets the order on the homepage and for 'Next project'." }
       - { name: body, label: "Write-up", widget: markdown, hint: "The case study text on the project page. Its headings make the 'On this page' list." }
