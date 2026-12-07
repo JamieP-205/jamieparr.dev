@@ -2,6 +2,8 @@
 
 Source for [jamieparr.dev](https://jamieparr.dev), my portfolio and project case studies.
 
+[![Test](https://github.com/JamieP-205/jamieparr.dev/actions/workflows/test.yml/badge.svg)](https://github.com/JamieP-205/jamieparr.dev/actions/workflows/test.yml)
+
 ![The jamieparr.dev homepage: the name Jamie Parr beside a cobalt portrait, with a Download CV button and contact links](design/homepage.webp)
 
 The site includes project demos, a downloadable CV, a contact form, light and dark themes, and accessibility preferences for text size, contrast and motion.
