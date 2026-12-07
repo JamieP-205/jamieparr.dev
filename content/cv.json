@@ -35,13 +35,6 @@
   ],
   "work": [
     {
-      "title": "Retail Assistant (Weekend Only)",
-      "org": "Primark, Belfast",
-      "dates": "14 Nov 2026 to 2 Jan 2027",
-      "detail": "Part-time, fixed-term weekend role alongside university studies.",
-      "start": "2026-11"
-    },
-    {
       "title": "Owner",
       "org": "Ringpull",
       "dates": "Nov 2026 to present",
@@ -49,10 +42,18 @@
       "start": "2026-11"
     },
     {
-      "title": "IT Work Placement",
-      "org": "Pet Connection, Newry",
-      "dates": "2023/24 academic year",
-      "detail": "One-month placement during my final year at SRC. Worked with the company’s online systems for customer orders, stock, shipping and deliveries."
+      "title": "Retail Assistant (Weekend Only)",
+      "org": "Primark, Belfast",
+      "dates": "14 Nov 2026 to 2 Jan 2027",
+      "detail": "Part-time, fixed-term weekend role alongside university studies.",
+      "start": "2026-11"
+    },
+    {
+      "title": "Website Developer and Maintainer",
+      "org": "Coast Internet Radio, Newry",
+      "dates": "May 2026 to present",
+      "detail": "Unpaid role. Maintain the station's HTML, CSS and JavaScript website, working with its presenter on requirements, layout and straightforward listening controls.",
+      "start": "2026-05"
     },
     {
       "title": "Temporary Production Operative",
@@ -63,6 +64,14 @@
       "end": "2026-08"
     },
     {
+      "title": "Kitchen Porter",
+      "org": "The Garden Room",
+      "dates": "Aug 2024 – Jul 2026",
+      "detail": "Supported the kitchen team through busy services.",
+      "start": "2024-08",
+      "end": "2026-07"
+    },
+    {
       "title": "Warehouse Operative",
       "org": "Pet Connection",
       "dates": "Oct 2021 to Jun 2026",
@@ -71,12 +80,10 @@
       "end": "2026-06"
     },
     {
-      "title": "Kitchen Porter",
-      "org": "The Garden Room",
-      "dates": "Aug 2024 – Jul 2026",
-      "detail": "Supported the kitchen team through busy services.",
-      "start": "2024-08",
-      "end": "2026-07"
+      "title": "IT Work Placement",
+      "org": "Pet Connection, Newry",
+      "dates": "2023/24 academic year",
+      "detail": "One-month placement during my final year at SRC. Worked with the company’s online systems for customer orders, stock, shipping and deliveries."
     },
     {
       "title": "Floor Staff",

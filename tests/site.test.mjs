@@ -74,6 +74,16 @@ test('the line under the name ends one sentence cleanly', () => {
   assert.match(role, /[^.]\.$/, role);
 });
 
+test('work experience runs newest first: current roles, then past roles by end date', () => {
+  const { work } = JSON.parse(fs.readFileSync(path.join(root, 'content/cv.json'), 'utf8'));
+  const dated = work.filter((w) => w.start);
+  const current = dated.filter((w) => !w.end);
+  assert.deepEqual(dated.slice(0, current.length), current, 'current roles come first');
+  assert.deepEqual(current.map((w) => w.start), current.map((w) => w.start).toSorted().reverse());
+  const past = dated.filter((w) => w.end).map((w) => w.end);
+  assert.deepEqual(past, past.toSorted().reverse());
+});
+
 test('the colophon only claims the year-long cache for the built assets', () => {
   const { html } = pages.find((p) => p.url === '/colophon/');
   const everyResponse = html.match(/Each response carries these headers:<\/p>\s*<ul>([\s\S]*?)<\/ul>/)?.[1];
