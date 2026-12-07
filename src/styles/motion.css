@@ -17,7 +17,7 @@
   /* ---------- feedback ---------- */
   .link, .bar nav a, .feature__title a, .row__title a { transition: background-size 250ms var(--ease-out); }
   .btn, .bar__cv { transition: background-color 150ms var(--ease-out), scale 150ms var(--ease-out); }
-  .btn:active:not(:disabled) { scale: 0.97; }
+  .btn:active:not(:disabled, [aria-disabled="true"]) { scale: 0.97; }
   /* The scroll reveal animates `scale`; hover uses `transform`, so the two never fight. */
   .stage__img { transition: transform 250ms var(--ease-out); }
   .stage:hover .stage__img { transform: scale(1.03); }

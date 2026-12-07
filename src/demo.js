@@ -30,7 +30,8 @@ setInterval(keepAwake, 60_000);
 document.addEventListener('visibilitychange', keepAwake);
 document.addEventListener('prerenderingchange', keepAwake);
 
-// A project page that links to a demo also says so while the demo is still starting.
+// A project page that links to a demo also says so while the demo is still starting, and holds its links
+// until it is ready, so a visitor never lands on the host's holding page. Without JavaScript they are plain links.
 const links = document.querySelector('.case__links');
 const key = [...(links?.querySelectorAll('a') || [])].map((a) => demoFor(a.href)).find(Boolean);
 
@@ -40,17 +41,34 @@ if (key) {
   note.setAttribute('role', 'status');
   links.after(note);
 
+  const demoLinks = [...links.querySelectorAll('a')].filter((a) => demoFor(a.href) === key);
+  const labels = new Map(demoLinks.map((a) => [a, a.textContent]));
+  // Held from the start: an awake demo answers the first check within a second or so.
+  for (const a of demoLinks) {
+    a.setAttribute('aria-disabled', 'true');
+    a.addEventListener('click', (event) => {
+      if (a.getAttribute('aria-disabled') !== 'true') return;
+      event.preventDefault();
+      note.textContent = 'Not quite ready. The link switches on by itself as soon as the demo has started.';
+    });
+  }
+  const starting = () => { for (const a of demoLinks) a.textContent = a.classList.contains('btn') ? 'Starting… (about a minute)' : `${labels.get(a)} (starting…)`; };
+  const release = () => { for (const a of demoLinks) { a.removeAttribute('aria-disabled'); a.textContent = labels.get(a); } };
+
   let checks = 0;
   const check = async () => {
     const awake = await wake(key);
-    if (awake === undefined) return;
+    // No answer from this site: let the links work as normal links.
+    if (awake === undefined) { release(); return; }
     if (awake) {
+      release();
       if (checks) note.textContent = 'The demo is ready.';
       return;
     }
     checks += 1;
-    // Give up quietly after about three minutes; the link still works.
-    if (checks > 20) { note.textContent = ''; return; }
+    // Give up quietly after about three minutes; the links work as normal again.
+    if (checks > 20) { release(); note.textContent = ''; return; }
+    starting();
     note.textContent = 'The demo is starting up after a quiet spell. It should be ready in a minute or two.';
     setTimeout(check, 8000);
   };

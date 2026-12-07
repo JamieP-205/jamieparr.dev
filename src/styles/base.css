@@ -138,6 +138,8 @@
   .btn--ghost { box-shadow: inset 0 0 0 2px currentColor; }
   .btn--ghost:hover { background: #fff; color: var(--ink); box-shadow: none; }
   .btn:disabled { opacity: 0.6; cursor: wait; }
+  /* A demo link held while the demo starts (demo.js). */
+  .case__links [aria-disabled="true"] { opacity: 0.6; cursor: wait; }
 
   .proof { display: grid; gap: 0.6rem; }
   .access-note { margin-top: 0.9rem; font-size: var(--text-s); max-width: 34rem; opacity: 0.85; }
