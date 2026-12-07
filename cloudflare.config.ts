@@ -19,7 +19,9 @@ export default defineConfig({
     "assets": {
       // Unknown addresses get /404.html with a real 404 status, not the homepage.
       "notFoundHandling": "404-page",
-      runWorkerFirst: ["/api/*"]
+      // Every request goes through the Worker (which hands pages to ASSETS), so
+      // wrangler tail sees all traffic, including bots asking for /.env.
+      runWorkerFirst: true
     }
   }
 });
