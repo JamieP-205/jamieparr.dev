@@ -15,7 +15,7 @@ access: "No account needed: choose Employee, Technician or Administrator. Each v
 image: "/uploads/projects/nexusdesk-dashboard.png"
 imageAlt: "NexusDesk 0.2.0 dashboard showing ticket totals and workload charts using fictional demo records"
 proof:
-  - "Release 0.2.2: 96 tests on Java 17, 21 and 25"
+  - "98 tests on Java 17, 21 and 25"
   - "Separate employee, technician and administrator permissions with Spring Security"
   - "Try it in your browser, no account needed"
 context: "Practice project to my own brief"
@@ -51,7 +51,7 @@ Ticket updates and their history are saved in the same database transaction. Con
 
 Spring Security handles sign-in and permissions. Passwords use PBKDF2-HMAC-SHA256, and repeated failed sign-ins trigger a temporary block. Existing passwords from version 0.1.0 are upgraded when their owner next signs in.
 
-Version 0.2.2 passed 96 automated tests on Java 17, 21 and 25. A separate smoke test covers the running application, including sign-in, permissions, ticket changes, restart persistence and backup/restore. [View the release checks on GitHub](https://github.com/JamieP-205/NexusDesk/actions/runs/42025645488).
+The current code passes 98 automated tests on Java 17, 21 and 25 (release 0.2.2 passed 96). A separate smoke test covers the running application, including sign-in, permissions, ticket changes, restart persistence and backup/restore. [View the release checks on GitHub](https://github.com/JamieP-205/NexusDesk/actions/runs/42025645488).
 
 ## Try it
 

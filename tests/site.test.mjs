@@ -74,6 +74,14 @@ test('the line under the name ends one sentence cleanly', () => {
   assert.match(role, /[^.]\.$/, role);
 });
 
+test('the colophon only claims the year-long cache for the built assets', () => {
+  const { html } = pages.find((p) => p.url === '/colophon/');
+  const everyResponse = html.match(/Each response carries these headers:<\/p>\s*<ul>([\s\S]*?)<\/ul>/)?.[1];
+  assert.ok(everyResponse, 'the colophon lists the headers on every response');
+  assert.doesNotMatch(everyResponse, /Cache-Control/);
+  assert.match(html, /<code>\/assets\/<\/code>[\s\S]*?Cache-Control: public, max-age=31536000, immutable/);
+});
+
 test('nothing is loaded from another site except the visitor counter', () => {
   for (const { url, html } of pages) for (const [, host] of html.matchAll(/<(?:script|img|source|video|iframe|link rel="(?:stylesheet|preload|modulepreload|icon)")\b[^>]*\s(?:src|href|srcset)="https?:\/\/([^/"]+)/g)) {
     assert.equal(host, 'static.cloudflareinsights.com', `${url} loads from ${host}`);

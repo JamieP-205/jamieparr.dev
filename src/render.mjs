@@ -401,7 +401,14 @@ const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
 
 // `stats` is measured from the finished build (see vite.config.js); in dev there is nothing to measure yet.
 export function renderColophon({ site }, { assets = '', noindex = false, stats = null, today = new Date() } = {}) {
-  const headers = read('public/_headers').split(/\r?\n/).filter((l) => /^\s+\S+:/.test(l)).map((l) => l.trim());
+  // public/_headers in blocks: a path, then its headers. '/*' is every response; '/assets/*' is only the built files.
+  const blocks = read('public/_headers').split(/\r?\n/).reduce((all, l) => {
+    if (/^\S/.test(l)) all.push({ path: l.trim(), headers: [] });
+    else if (/^\s+\S+:/.test(l) && all.length) all.at(-1).headers.push(l.trim());
+    return all;
+  }, []);
+  const headers = blocks.find((b) => b.path === '/*')?.headers ?? [];
+  const assetHeaders = blocks.find((b) => b.path === '/assets/*')?.headers ?? [];
   const csp = headers.find((l) => l.startsWith('Content-Security-Policy:'))?.replace(/^[^:]+:\s*/, '').split(/;\s*/) ?? [];
   const tests = fs.readdirSync(path.join(root, 'tests')).filter((f) => f.endsWith('.test.mjs'))
     .reduce((n, f) => n + (read(`tests/${f}`).match(/^test\(/gm) ?? []).length, 0);
@@ -432,6 +439,9 @@ export function renderColophon({ site }, { assets = '', noindex = false, stats =
     <h2 id="security">Security</h2>
     <p>Each response carries these headers:</p>
     <ul>${headers.filter((l) => !l.startsWith('Content-Security-Policy:')).map((l) => `<li><code>${esc(l)}</code></li>`).join('')}</ul>
+    ${assetHeaders.length ? `<p>The built stylesheet, script and fonts in <code>/assets/</code> have a fingerprint of their contents in their names, so they can be kept for a year. Only they carry:</p>
+    <ul>${assetHeaders.map((l) => `<li><code>${esc(l)}</code></li>`).join('')}</ul>
+    <p>Pages and images are checked for a newer copy on every visit.</p>` : ''}
     <p>The Content-Security-Policy allows no inline styles and one inline script, pinned by hash:</p>
     <ul>${csp.map((d) => `<li><code>${esc(d)}</code></li>`).join('')}</ul>
     <p>The contact form checks the sender's origin and content type, caps the message size, limits each visitor to three messages a minute and only reports success once the email has been accepted. Security reports have an address in <a href="/.well-known/security.txt">security.txt</a>.</p>
