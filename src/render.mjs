@@ -123,7 +123,7 @@ export const topbar = (home, site = readJson('content/site.json')) => {
 <header class="bar${home ? ' bar--home' : ''}">
   <a class="bar__name" href="${home ? '#top' : '/'}">${esc(site.name)}</a>
   <nav aria-label="Sections"><ul>
-    <li><a href="${h('work')}">Work</a></li><li><a href="${h('skills')}">Skills</a></li><li><a href="${h('experience')}">Experience</a></li><li><a href="${h('contact')}">Contact</a></li>
+    <li><a href="${h('work')}">Work</a></li><li class="bar__more"><a href="${h('skills')}">Skills</a></li><li class="bar__more"><a href="${h('experience')}">Experience</a></li><li><a href="${h('contact')}">Contact</a></li>
   </ul></nav>
   <a class="bar__cv" href="${esc(site.cv)}" download>CV</a>
   <details class="preferences" id="display-settings" hidden>

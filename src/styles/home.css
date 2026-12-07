@@ -146,7 +146,18 @@
     .hero__role { position: relative; margin-top: -1.75rem; }
   }
   @media (max-width: 46rem) {
-    .bar nav { display: none; }
+    /* Phones keep the two links a visitor most needs, beside the CV. */
+    .bar { gap: 0.9rem; font-size: var(--text-s); }
+    .bar ul { gap: 0.9rem; }
+    .bar__more { display: none; }
+  }
+  /* Narrow phones: a smaller portrait tucked up beside the surname, and the CV button and email straight after
+     the role line, so all of them land on the first screen. */
+  @media (max-width: 30rem) {
+    .hero__photo { width: min(70%, 36svh); margin-top: -18vw; }
+    .hero__role { margin-top: -1.25rem; }
+    .hero__copy > .hero__actions { order: 4; margin-top: 1.25rem; }
+    .hero__copy > .hero__status { order: 5; margin: 1.25rem 0 0; }
   }
   @media (max-width: 30rem) {
     .experience__list li { grid-template-columns: minmax(0, 1fr); }
