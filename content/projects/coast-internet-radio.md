@@ -32,7 +32,7 @@ Coast Internet Radio is a small station in Newry playing country, Irish country 
 ### The website
 
 - A live player that keeps playing as you move between pages, shows the song playing now with its album cover, and reconnects by itself if the connection drops.
-- Listen live is the biggest thing on the home page, all five pages are always on show on phones, and listeners can make the text bigger or switch to dark mode.
+- Listen live is the biggest thing on the home page, all six pages are always on show on phones, and listeners can make the text bigger or switch to dark mode.
 - The station's stream and track information are only available over HTTP. Two Cloudflare Workers serve them over HTTPS so they play on the secure site.
 - An editor at `/admin/` where the presenter changes the words, photos, colours, home page layout, news and show times himself, with preview, publish and undo.
 - Plain HTML, CSS and JavaScript on Netlify. Sign-in, saving and publishing use Netlify Functions and Blobs, with a hashed password and a signed sign-in cookie. 64 tests run before each deploy, including checks that the page, the editor and the request form still agree.
@@ -43,7 +43,7 @@ I built the first version in May 2026 using online tutorials, my class notes and
 
 **The problem.** Song requests only arrived by email, so during a live show the presenter had to search his inbox to find them.
 
-**The fix.** A request board. Each request appears in one list, oldest first, and can be marked **Played**. It's a public demo now: the station takes requests through its website form, which is no longer connected to the board. The board checks for new requests every 20 seconds and reloads only when something has changed.
+**The fix.** A request board. Each request appears in one list, oldest first, and can be marked **Played**. It's a public demo now: the station takes requests through its website form while Jim is live, which is no longer connected to the board. The board checks for new requests every 20 seconds and reloads only when something has changed.
 
 ![The Coast Requests board with three requests waiting and a Played button beside each](/uploads/projects/coast-requests-board.webp)
 
