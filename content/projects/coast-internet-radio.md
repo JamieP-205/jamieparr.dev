@@ -27,7 +27,7 @@ exhibit:
 featured: true
 order: 1
 ---
-Coast Internet Radio is a small station in Newry run by a family member, playing country, Irish country and classic hits 24 hours a day. Most of its listeners are older and not very confident with technology, so the site has to be simple to use.
+Coast Internet Radio is a small station in Newry playing country, Irish country and classic hits 24 hours a day. Most of its listeners are older and not very confident with technology, so the site has to be simple to use.
 
 ### The website
 
