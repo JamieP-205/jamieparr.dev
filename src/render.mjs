@@ -186,8 +186,8 @@ const exhibit = (p) => (p.exhibit && exhibits[p.exhibit.type] ? exhibits[p.exhib
 /* ---------- homepage ---------- */
 
 function hero(site) {
-  // "Computing student at Ulster University" from the headline, then the city.
-  const role = `${site.headline.split('. ')[0]}, ${city(site)}.`;
+  // The headline's first sentence without its full stop, then the city.
+  const role = `${site.headline.split('. ')[0].replace(/\.$/, '')}, ${city(site)}.`;
   // Each word sits in its own clipped line so it can rise into view.
   const name = site.name.split(' ').map((w) => `<span class="hero__line"><span>${esc(w)}</span></span>`).join(' ');
   return `<section class="hero">

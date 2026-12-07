@@ -63,6 +63,14 @@ test('the name in the top bar of the homepage leads to the top of the page, not 
   assert.doesNotMatch(html, /class="hero"[^>]*id=/);
 });
 
+test('the line under the name ends one sentence cleanly', () => {
+  const { html } = pages.find((p) => p.url === '/');
+  const role = html.match(/<p class="hero__role">([^<]*)<\/p>/)?.[1];
+  assert.ok(role, 'the hero has a role line');
+  assert.doesNotMatch(role, /[.,]\s*[.,]/, role);
+  assert.match(role, /[^.]\.$/, role);
+});
+
 test('nothing is loaded from another site except the visitor counter', () => {
   for (const { url, html } of pages) for (const [, host] of html.matchAll(/<(?:script|img|source|video|iframe|link rel="(?:stylesheet|preload|modulepreload|icon)")\b[^>]*\s(?:src|href|srcset)="https?:\/\/([^/"]+)/g)) {
     assert.equal(host, 'static.cloudflareinsights.com', `${url} loads from ${host}`);
