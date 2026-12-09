@@ -37,7 +37,7 @@ Coast Internet Radio is a small station in Newry playing country, Irish country 
 - An editor at `/admin/` where the presenter changes the words, photos, colours, home page layout, news and show times himself, with preview, publish and undo.
 - Plain HTML, CSS and JavaScript on Netlify. Sign-in, saving and publishing use Netlify Functions and Blobs, with a hashed password and a signed sign-in cookie. 64 tests run before each deploy, including checks that the page, the editor and the request form still agree.
 
-I built the first version in May 2026 using online tutorials, my class notes and some help from AI tools, and rebuilt it in October 2026 with Claude Code assisting with the code. I worked out with the presenter what he needed, made the design decisions, tested each change on the live site and moved the domain over.
+I wrote the first version in May 2026 using online tutorials, my class notes and some help from AI tools. I used Claude Code as part of my development workflow for the October rebuild. I worked out with the presenter what he needed, made the design decisions, tested each change on the live site and moved the domain over.
 
 ### Coast Requests
 
@@ -69,6 +69,6 @@ This silent, captioned recording follows a fictional request through the working
 
 **The improvement.** The demo originally added a randomly selected sample. It now lets visitors type their own fictional request and follow it through the board. The form keeps entered details after a validation error and opens the board at the new request. Codex assisted with implementing and checking this update. [Before-and-after notes and checks](https://github.com/JamieP-205/coast-requests/blob/main/docs/listener-walkthrough.md).
 
-**Testing and security.** 39 pytest tests cover the webhook signature, duplicate and unwanted submissions, sign-in, CSRF protection, marking requests played, escaping listeners' text, UK times, keeping each demo visitor's board private and the new listener form. Tests run on GitHub Actions. The form and board were also checked in a browser at desktop and phone widths. The password is stored only as a hash, every form has a CSRF token, and a Content-Security-Policy allows only the app's own files. The station's copy of the board is no longer running. Claude Code assisted with the original code.
+**Testing and security.** 39 pytest tests cover the webhook signature, duplicate and unwanted submissions, sign-in, CSRF protection, marking requests played, escaping listeners' text, UK times, keeping each demo visitor's board private and the new listener form. Tests run on GitHub Actions. The form and board were also checked in a browser at desktop and phone widths. The password is stored only as a hash, every form has a CSRF token, and a Content-Security-Policy allows only the app's own files. The station's copy of the board is no longer running. I set up hosting, connected the site’s request form and tested the integration. Claude Code helped develop the original board.
 
 **Next steps.** Pause sign-in after several wrong passwords, and add a "can't play this one" option with a reason.

@@ -30,7 +30,7 @@ featured: false
 order: 6
 excludeFromSkills: true
 ---
-I wrote a brief for a fictional company's IT helpdesk. NexusDesk brings support requests, equipment records and staff accounts into one application. You can try it in your browser or download it, with 26 fictional tickets to explore.
+I wrote the brief for a fictional company’s IT helpdesk. Codex wrote the first version of the application and Claude wrote the later updates. NexusDesk brings support requests, equipment records and staff accounts into one application. You can try it in your browser or download it, with 26 fictional tickets to explore.
 
 ## Follow a ticket through the system
 

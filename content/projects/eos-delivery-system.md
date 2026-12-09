@@ -14,6 +14,8 @@ context: "Based on college coursework at SRC Newry"
 featured: false
 order: 5
 ---
+
+The Windows download and browser demo are later reconstructions based on my original SRC coursework.
 A Windows Forms app based on my EOS coursework at SRC Newry. You enter the customer and package details, calculate the price, then save or print the invoice.
 
 **Try it in your browser.** The [browser version](https://jamiep-205.github.io/eos-delivery-system/browser/) is a web page rebuilt around the Windows app's own `Quote.cs`, compiled to WebAssembly, so prices, validation and the invoice text are the same code. It isn't the Windows program running in a browser. Its results were checked against the original for nine examples, including the sample below ([details](https://github.com/JamieP-205/eos-delivery-system/blob/main/docs/browser-version.md)).

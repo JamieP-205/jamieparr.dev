@@ -8,3 +8,5 @@ linkTo: "https://github.com/JamieP-205/log-watch"
 featured: false
 order: 4.5
 ---
+
+I decide what log-watch should do and review and test the results. I use Claude Code to help plan, build, test and review the project.

@@ -17,7 +17,7 @@ order: 4
 ---
 Since February 2024, Ireland's Re-turn scheme has put a refundable deposit on drinks cans and plastic bottles: 15c from 150 to 500 ml and 25c above that. Shops selling online charge it too, and on Shopify that usually means baking it into prices or adding a "deposit" product by hand.
 
-Ringpull adds the deposit for them. I run it alongside my degree: I decide what goes live and when, took it through Shopify's app review, and look after the listing, the website and contact with shops.
+Ringpull adds the deposit for them. I run it alongside my degree: I decide what goes live and when, took it through Shopify's app review, and look after the listing, the website and contact with shops. I use AI coding tools as part of development and test checkout changes on a Shopify test store.
 
 ## What a shop sees
 

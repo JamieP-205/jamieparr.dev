@@ -20,6 +20,8 @@ exhibit:
 featured: true
 order: 3
 ---
+
+I did the original analysis in Excel for SRC coursework. The public project also includes a Python analysis and browser report.
 Records from Armagh Observatory, **2,028 monthly rows from January 1853 to December 2021**, analysed for my SRC Newry Big Data and Business Analytics course. It includes an Excel workbook with ten sheets and 32 charts, a Python analysis, CSV downloads and a browser report with charts and a coverage table.
 
 ### The missing-data decision

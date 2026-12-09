@@ -2,6 +2,8 @@
 
 Source for [jamieparr.dev](https://jamieparr.dev), my portfolio and project case studies.
 
+I use AI tools to help plan, build, test and review projects. It’s part of my development workflow and helps me take on projects beyond what I could build on my own. I set the requirements, make design decisions and test what gets built.
+
 [![Test](https://github.com/JamieP-205/jamieparr.dev/actions/workflows/test.yml/badge.svg)](https://github.com/JamieP-205/jamieparr.dev/actions/workflows/test.yml)
 
 ![The jamieparr.dev homepage: the name Jamie Parr beside a cobalt portrait, with a Download CV button and contact links](design/homepage.webp)
