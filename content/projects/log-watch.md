@@ -4,6 +4,7 @@ short: "log-watch"
 summary: "An always-on monitor for my six live sites that reads every request, groups attacks into incidents ranked by urgency, and notifies me only when something needs action."
 links:
   - { label: "Source code", url: "https://github.com/JamieP-205/log-watch", primary: true }
+  - { label: "NetWatch code", url: "https://github.com/JamieP-205/netwatch" }
 access: "It runs on my laptop and only I can open its pages. The screenshot is demo mode, where every IP and network is made up; the repo shows how to run it."
 image: "/uploads/projects/log-watch-overview.webp"
 imageAlt: "The log-watch Overview in demo mode: one item needs attention, a table of six sites with 24-hour traffic charts, and a list of visitors"
@@ -34,4 +35,4 @@ It starts when I log in, reads each site's requests live over Cloudflare's API, 
 
 ## Alongside NetWatch
 
-log-watch covers my websites. Its partner, NetWatch, covers my own network: it watches the devices on my home network, blocked connection attempts at the firewall, Wi-Fi security changes and which of the laptop's protections are switched on, and raises the same kind of plain-English alerts. Between them I can see attacks on what I host and on the network I use. NetWatch isn't public, because it holds details of my home network.
+log-watch covers my websites. Its partner, NetWatch, covers my own network: it watches the devices on my home network, blocked connection attempts at the firewall, Wi-Fi security changes and which of the laptop's protections are switched on, and raises the same kind of plain-English alerts. Between them I can see attacks on what I host and on the network I use. [NetWatch's code](https://github.com/JamieP-205/netwatch) is public, with a demo mode that uses made-up devices and addresses.
