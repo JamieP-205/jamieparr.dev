@@ -36,7 +36,6 @@
   .hero__line { display: block; overflow: clip; margin-bottom: -0.1em; }
   .hero__line > span { display: block; padding-bottom: 0.1em; }
   .hero__role { font-weight: 500; }
-  .hero__status { color: rgb(255 255 255 / 85%); margin-bottom: 1.5rem; }
   .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.75rem; }
 
   /* ---------- the paper sheet that carries the rest of the page ---------- */
@@ -157,7 +156,6 @@
     .hero__photo { width: min(70%, 36svh); margin-top: -18vw; }
     .hero__role { margin-top: -1.25rem; }
     .hero__copy > .hero__actions { order: 4; margin-top: 1.25rem; }
-    .hero__copy > .hero__status { order: 5; margin: 1.25rem 0 0; }
   }
   @media (max-width: 30rem) {
     .experience__list li { grid-template-columns: minmax(0, 1fr); }

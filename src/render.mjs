@@ -192,8 +192,8 @@ const exhibit = (p) => (p.exhibit && exhibits[p.exhibit.type] ? exhibits[p.exhib
 /* ---------- homepage ---------- */
 
 function hero(site) {
-  // The headline's first sentence without its full stop, then the city.
-  const role = `${site.headline.split('. ')[0].replace(/\.$/, '')}, ${city(site)}.`;
+  // The headline, then where I'm based.
+  const role = `${site.headline} Based in ${city(site)}.`;
   // Each word sits in its own clipped line so it can rise into view.
   const name = site.name.split(' ').map((w) => `<span class="hero__line"><span>${esc(w)}</span></span>`).join(' ');
   return `<section class="hero">
@@ -205,7 +205,6 @@ function hero(site) {
     <div class="hero__copy" id="lead">
       <h1 class="hero__name display">${name}</h1>
       <p class="hero__role">${esc(role)}</p>
-      <p class="hero__status">${esc(site.availability)}</p>
       <p class="hero__actions">
         <a class="btn btn--light" href="${esc(site.cv)}" download>Download CV</a>
         <a class="link" href="mailto:${esc(site.email)}">${esc(site.email)}</a>
